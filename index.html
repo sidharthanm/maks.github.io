@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAKS - Maha's Kitchen | Premium Catering Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chosen Palette: MAKS Brochure Inspired (Gold, Charcoal, White) -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling application with a sticky navigation header. This structure provides a linear, story-driven user flow ideal for a B2B service, guiding the user from brand introduction (Hero) -> value proposition (About, Services) -> trust-building (Why Us) -> and finally, conversion (Contact). The interactive tabs for services prevent information overload and encourage user engagement, making the content more digestible than a long, static page. -->
+    <!-- Visualization & Content Choices: The application primarily uses interactive HTML/CSS components instead of data charts, as the source material is qualitative. Report Info: Core Services -> Goal: Organize & Inform -> Viz/Method: Interactive Tabbed Section -> Interaction: Click tabs to reveal content -> Justification: Condenses large amounts of text into a manageable, user-driven format. Report Info: Why MAKS Process -> Goal: Organize & Engage -> Viz/Method: Recreated Hexagonal Diagram with HTML/CSS -> Interaction: Hover to highlight -> Justification: Creates a visually engaging centerpiece that mirrors the brochure's unique branding and explains their process effectively. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f7f7f7;
+      }
+      .bg-primary-dark {
+        background-color: #2a2a2a;
+      }
+      .bg-primary-accent {
+        background-color: #d49b44;
+      }
+      .text-primary-accent {
+        color: #d49b44;
+      }
+      .border-primary-accent {
+        border-color: #d49b44;
+      }
+      .hexagon {
+        position: relative;
+        width: 100%;
+        padding-bottom: 115.47%;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        transition: transform 0.3s ease-in-out;
+      }
+      .hexagon-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 10%;
+      }
+      .group:hover .hexagon {
+        transform: scale(1.05);
+      }
+      .nav-link.active {
+        color: #d49b44;
+        border-bottom: 2px solid #d49b44;
+      }
+      .tab.active {
+        border-color: #d49b44;
+        color: #d49b44;
+        background-color: #fff;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <header
+      id="header"
+      class="bg-primary-dark text-white p-4 fixed w-full top-0 z-50 transition-shadow duration-300 shadow-md"
+    >
+      <div class="container mx-auto flex justify-between items-center">
+        <a href="#home" class="text-2xl font-bold tracking-wider"
+          >MAKS
+          <span class="text-primary-accent text-sm font-light"
+            >MAHA'S KITCHEN</span
+          ></a
+        >
+        <nav class="hidden md:flex items-center space-x-6">
+          <a
+            href="#home"
+            class="nav-link py-2 text-sm font-medium hover:text-primary-accent transition-colors duration-300"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="nav-link py-2 text-sm font-medium hover:text-primary-accent transition-colors duration-300"
+            >About Us</a
+          >
+          <a
+            href="#services"
+            class="nav-link py-2 text-sm font-medium hover:text-primary-accent transition-colors duration-300"
+            >Services</a
+          >
+          <a
+            href="#why-us"
+            class="nav-link py-2 text-sm font-medium hover:text-primary-accent transition-colors duration-300"
+            >Why Us</a
+          >
+          <a
+            href="#contact"
+            class="nav-link py-2 text-sm font-medium hover:text-primary-accent transition-colors duration-300"
+            >Contact</a
+          >
+        </nav>
+        <a
+          href="#contact"
+          class="hidden md:block bg-primary-accent text-white py-2 px-5 rounded-md text-sm font-semibold hover:bg-opacity-90 transition-colors duration-300"
+          >Get a Quote</a
+        >
+        <button id="mobile-menu-button" class="md:hidden text-2xl">☰</button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-4">
+        <a
+          href="#home"
+          class="block py-2 px-4 text-sm hover:bg-gray-700 rounded"
+          >Home</a
+        >
+        <a
+          href="#about"
+          class="block py-2 px-4 text-sm hover:bg-gray-700 rounded"
+          >About Us</a
+        >
+        <a
+          href="#services"
+          class="block py-2 px-4 text-sm hover:bg-gray-700 rounded"
+          >Services</a
+        >
+        <a
+          href="#why-us"
+          class="block py-2 px-4 text-sm hover:bg-gray-700 rounded"
+          >Why Us</a
+        >
+        <a
+          href="#contact"
+          class="block py-2 px-4 text-sm hover:bg-gray-700 rounded"
+          >Contact</a
+        >
+        <a
+          href="#contact"
+          class="block mt-2 text-center bg-primary-accent text-white py-2 px-5 rounded-md text-sm font-semibold hover:bg-opacity-90 transition-colors duration-300"
+          >Get a Quote</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="home"
+        class="h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center text-white"
+        style="
+          background-image: linear-gradient(
+              rgba(42, 42, 42, 0.7),
+              rgba(42, 42, 42, 0.7)
+            ),
+            url('https://dana.dexterra.com/wp-content/uploads/2024/04/Capture-1024x677.png');
+        "
+      >
+        <div class="text-center p-4">
+          <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">
+            Nutritious. Delicious.
+          </h1>
+          <p class="text-xl md:text-2xl font-light mb-8">
+            On Time, Every Time.
+          </p>
+          <a
+            href="#contact"
+            class="bg-primary-accent text-white py-3 px-8 rounded-md text-lg font-semibold hover:bg-opacity-90 transition-colors duration-300"
+            >Book a Trial</a
+          >
+        </div>
+      </section>
+
+      <section id="about" class="py-20 md:py-28">
+        <div class="container mx-auto px-6 text-center">
+          <p class="text-primary-accent font-semibold mb-2">Who We Are</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary-dark mb-6">
+            Crafting Flavours, Creating Memories
+          </h2>
+          <p class="max-w-3xl mx-auto text-gray-600 mb-12">
+            We are a comprehensive kitchen service provider committed to
+            transforming how food is prepared, delivered, and experienced. From
+            planning commercial kitchens to delivering nutritious meals and
+            managing entire food operations, we do it all with a focus on
+            hygiene, quality, and reliability.
+          </p>
+          <div class="grid md:grid-cols-2 gap-12 text-left max-w-4xl mx-auto">
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-primary-dark mb-4">
+                Our Mission
+              </h3>
+              <p class="text-gray-600">
+                To provide nutritious, hygienic, and delicious meals through
+                efficient, scalable food service solutions that cater to
+                corporate offices, industries, and special events—ensuring
+                customer satisfaction, employee well-being, and operational
+                excellence every day.
+              </p>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <h3 class="text-2xl font-bold text-primary-dark mb-4">
+                Our Vision
+              </h3>
+              <p class="text-gray-600">
+                To be a leading food service partner known for trust, quality,
+                and innovation—setting new benchmarks in institutional catering
+                by consistently delivering value-driven, customer-focused meal
+                solutions across India and beyond.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <p class="text-primary-accent font-semibold mb-2">What We Do</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary-dark">
+              Comprehensive Catering Solutions
+            </h2>
+            <p class="max-w-2xl mx-auto text-gray-600 mt-4">
+              This section details our core offerings. Click on any service to
+              learn more about how we can support your organization with
+              tailored, high-quality meal solutions designed for efficiency and
+              satisfaction.
+            </p>
+          </div>
+          <div class="max-w-5xl mx-auto">
+            <div
+              class="flex flex-wrap justify-center border-b-2 border-gray-200 mb-8"
+            >
+              <button
+                class="tab px-4 md:px-6 py-3 text-gray-600 font-semibold border-b-4 border-transparent hover:text-primary-accent transition-colors duration-300"
+                data-tab="corporate"
+              >
+                Corporate Meals
+              </button>
+              <button
+                class="tab px-4 md:px-6 py-3 text-gray-600 font-semibold border-b-4 border-transparent hover:text-primary-accent transition-colors duration-300"
+                data-tab="industrial"
+              >
+                Industrial Catering
+              </button>
+              <button
+                class="tab px-4 md:px-6 py-3 text-gray-600 font-semibold border-b-4 border-transparent hover:text-primary-accent transition-colors duration-300"
+                data-tab="canteen"
+              >
+                Canteen Management
+              </button>
+              <button
+                class="tab px-4 md:px-6 py-3 text-gray-600 font-semibold border-b-4 border-transparent hover:text-primary-accent transition-colors duration-300"
+                data-tab="event"
+              >
+                Event Catering
+              </button>
+            </div>
+            <div id="service-content" class="min-h-[300px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-us" class="py-20 md:py-28 bg-primary-dark text-white">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <p class="text-primary-accent font-semibold mb-2">
+              The MAKS Advantage
+            </p>
+            <h2 class="text-3xl md:text-4xl font-bold">
+              Our Process is Our Promise
+            </h2>
+            <p class="max-w-3xl mx-auto text-gray-300 mt-4">
+              This diagram highlights the core pillars of our operational
+              excellence. Each step is designed to ensure maximum quality,
+              safety, and client satisfaction. Hover over any hexagon to see how
+              our commitment translates into reliable, high-quality service
+              every single day.
+            </p>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 max-w-6xl mx-auto items-center"
+          >
+            <div class="flex flex-col gap-8 md:gap-4">
+              <div class="group text-center" data-hexagon="1">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">01</p>
+                      <p class="text-sm font-semibold">
+                        Experienced Culinary & Operations Team
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="group text-center" data-hexagon="6">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">06</p>
+                      <p class="text-sm font-semibold">
+                        Client-First Approach with Feedback Loops
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hidden md:flex flex-col gap-8 md:gap-4 -mt-16 mb-16">
+              <div class="group text-center" data-hexagon="2">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-primary-accent">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">02</p>
+                      <p class="text-sm font-semibold">
+                        HACCP-Compliant Kitchen & Strict Hygiene
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="text-center font-bold text-3xl my-4 text-gray-400">
+                PROCESS
+              </div>
+              <div class="group text-center" data-hexagon="5">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">05</p>
+                      <p class="text-sm font-semibold">
+                        Flexible Meal Quantities
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:hidden gap-8 md:gap-4">
+              <div class="group text-center" data-hexagon="2">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-primary-accent">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">02</p>
+                      <p class="text-sm font-semibold">
+                        HACCP-Compliant Kitchen & Strict Hygiene
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="group text-center" data-hexagon="5">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">05</p>
+                      <p class="text-sm font-semibold">
+                        Flexible Meal Quantities
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-8 md:gap-4">
+              <div class="group text-center" data-hexagon="3">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">03</p>
+                      <p class="text-sm font-semibold">
+                        End-to-End Logistics and Delivery
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="group text-center" data-hexagon="4">
+                <div
+                  class="max-w-[200px] md:max-w-[180px] lg:max-w-[220px] mx-auto"
+                >
+                  <div class="hexagon bg-gray-700">
+                    <div class="hexagon-content">
+                      <p class="text-2xl mb-2">04</p>
+                      <p class="text-sm font-semibold">
+                        24/7 Support and Real-Time Issue Resolution
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-16">
+            <h3 class="text-2xl font-bold mb-4">Who We Serve</h3>
+            <p class="text-gray-300 max-w-3xl mx-auto mb-6">
+              We are proud to partner with a diverse range of industries,
+              providing reliable and scalable food solutions that power
+              productivity and employee well-being.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >IT & BPO Companies</span
+              >
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >Manufacturing Units</span
+              >
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >Automotive Plants</span
+              >
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >Pharma & Healthcare</span
+              >
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >Garment/Textile Factories</span
+              >
+              <span
+                class="bg-gray-700 text-white py-2 px-4 rounded-full text-sm"
+                >Industrial Parks</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-20 md:py-28">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <p class="text-primary-accent font-semibold mb-2">Get in Touch</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-primary-dark">
+              Request a Quote or Book a Trial
+            </h2>
+            <p class="max-w-2xl mx-auto text-gray-600 mt-4">
+              Ready to elevate your meal service? Fill out the form below to get
+              a custom quote, book a trial, or simply ask a question. Our team
+              will get back to you promptly.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 md:p-12 rounded-lg shadow-2xl max-w-4xl mx-auto"
+          >
+            <form>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    for="company-name"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                    >Company Name</label
+                  >
+                  <input
+                    type="text"
+                    id="company-name"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-accent focus:border-primary-accent"
+                    placeholder="Your Company Inc."
+                  />
+                </div>
+                <div>
+                  <label
+                    for="contact-details"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                    >Contact Details (Email/Phone)</label
+                  >
+                  <input
+                    type="text"
+                    id="contact-details"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-accent focus:border-primary-accent"
+                    placeholder="you@example.com"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="employees"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                    >Number of Employees</label
+                  >
+                  <input
+                    type="number"
+                    id="employees"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-accent focus:border-primary-accent"
+                    placeholder="e.g., 500"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="meal-type"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                    >Type of Meals</label
+                  >
+                  <select
+                    id="meal-type"
+                    class="w-full p-3 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-primary-accent focus:border-primary-accent"
+                  >
+                    <option>Lunch/Dinner</option>
+                    <option>Shift-based (All shifts)</option>
+                    <option>Breakfast & Snacks</option>
+                    <option>Event Catering</option>
+                  </select>
+                </div>
+                <div class="md:col-span-2">
+                  <label
+                    for="requirements"
+                    class="block text-sm font-medium text-gray-700 mb-1"
+                    >Custom Requirements</label
+                  >
+                  <textarea
+                    id="requirements"
+                    rows="4"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-primary-accent focus:border-primary-accent"
+                    placeholder="Any special dietary needs, cuisine preferences, or service details..."
+                  ></textarea>
+                </div>
+              </div>
+              <div class="text-center mt-8">
+                <button
+                  type="submit"
+                  class="bg-primary-accent text-white py-3 px-12 rounded-md text-lg font-semibold hover:bg-opacity-90 transition-colors duration-300"
+                >
+                  Submit Request
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-primary-dark text-gray-300 py-12">
+      <div class="container mx-auto px-6 grid md:grid-cols-4 gap-8">
+        <div class="md:col-span-1">
+          <h4 class="text-xl font-bold text-white mb-4">MAKS</h4>
+          <p class="text-sm">
+            Crafting flavours, creating memories. Your trusted partner in
+            institutional catering and kitchen management.
+          </p>
+          <p class="text-xs mt-4">FSSAI License No: XXXXXXXXXXXXXX</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-primary-accent">Home</a></li>
+            <li>
+              <a href="#about" class="hover:text-primary-accent">About Us</a>
+            </li>
+            <li>
+              <a href="#services" class="hover:text-primary-accent">Services</a>
+            </li>
+            <li>
+              <a href="#why-us" class="hover:text-primary-accent">Why Us</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Contact Info</h4>
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a
+                href="mailto:Aravind@mahaskitchen.com"
+                class="hover:text-primary-accent"
+                >Aravind@mahaskitchen.com</a
+              >
+            </li>
+            <li>
+              <a href="tel:+919840186000" class="hover:text-primary-accent"
+                >+91 98401 86000</a
+              >
+            </li>
+            <li class="pt-2">
+              140/3B1, DPR Nagar,<br />Thandalam, Tamil Nadu 602105.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+          <p class="text-sm">
+            Connect with us on LinkedIn for industry updates and insights.
+          </p>
+        </div>
+      </div>
+      <div
+        class="container mx-auto px-6 mt-8 border-t border-gray-700 pt-6 text-center text-sm text-gray-500"
+      >
+        <p>
+          &copy; 2024 Maha's Kitchen. All Rights Reserved. |
+          <a href="#" class="hover:text-white">Privacy Policy</a> |
+          <a href="#" class="hover:text-white">Terms & Conditions</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const servicesData = {
+          corporate: {
+            title: "Corporate Meal Supply",
+            subtitle: "Reliable | Nutritious | On Time, Every Time",
+            description:
+              "Maha's Kitchen offers nutritious and delicious office lunches and dinners tailored for corporate environments. We provide differentiated menus for executives and staff, ensuring every meal meets diverse preferences while maintaining quality and consistency.",
+            features: [
+              "<strong>Customizable Meal Plans:</strong> Breakfast, lunch, snacks, and dinner tailored to employee preferences and dietary requirements.",
+              "<strong>Balanced Nutrition:</strong> Menus curated by chefs and nutritionists to support wellness and productivity.",
+              "<strong>Flexible Volume Handling:</strong> Serving 50 or 5,000 meals daily, our kitchens ensure smooth delivery.",
+              "<strong>Daily Fresh Preparation:</strong> All meals are cooked fresh each day, using high-quality ingredients sourced locally.",
+              "<strong>Seamless Delivery & Setup:</strong> Timely delivery with organized serving and minimal disruption to office operations.",
+              "<strong>Feedback-Driven Improvements:</strong> Real-time feedback mechanisms to continuously enhance taste and service.",
+            ],
+          },
+          industrial: {
+            title: "Industrial Catering",
+            subtitle:
+              "Powering Productivity Through Wholesome Industrial Meals",
+            description:
+              "We specialize in large-scale meal services for factories and manufacturing units, with seamless shift-wise delivery for 1st, 2nd, and 3rd shifts. Our operations are built for efficiency, hygiene, and taste—ensuring workers are well-fed and energized.",
+            features: [
+              "<strong>Large-Scale Meal Production:</strong> Efficiently serving hundreds to thousands of workers across industrial units.",
+              "<strong>Shift-Based Meal Scheduling:</strong> Timely service aligned with rotating and continuous shift patterns.",
+              "<strong>Hearty & Energy-Packed Menus:</strong> Designed to meet the nutritional demands of physically intensive work.",
+              "<strong>On-Site or Centralized Kitchens:</strong> Flexible service models to suit your facility's needs.",
+              "<strong>Strict Hygiene Compliance:</strong> Adherence to FSSAI, ISO, HACCP standards for health and well-being.",
+              "<strong>Cost Efficiency with Quality:</strong> Optimized meal plans balancing budget, variety, and taste without compromise.",
+            ],
+          },
+          canteen: {
+            title: "Factory Canteen Management",
+            subtitle:
+              "End-to-End Dining Solutions for a Healthier, Happier Workforce",
+            description:
+              "From setting up on-site kitchens to managing daily operations, Maha's Kitchen ensures smooth factory canteen services. Our nutrition-focused bulk meals are designed to support the health and productivity of your workforce.",
+            features: [
+              "<strong>Turnkey Canteen Operations:</strong> From kitchen setup to daily service, we manage every aspect.",
+              "<strong>Menu Planning & Rotation:</strong> Balanced, regionally preferred, and seasonally adjusted menus.",
+              "<strong>Professional Staffing & Training:</strong> Staff trained in hygiene, food handling, and courteous service.",
+              "<strong>Compliance & Audits:</strong> Adherence to all statutory requirements including FSSAI, ESI, PF, and labor laws.",
+              "<strong>Inventory & Cost Control:</strong> Efficient procurement and stock management to minimize wastage and cost.",
+              "<strong>Employee Satisfaction Focus:</strong> Feedback collection and real-time adjustments for daily satisfaction.",
+            ],
+          },
+          event: {
+            title: "Event & Contract Catering",
+            subtitle: "Flawless Food Experiences for Every Occasion",
+            description:
+              "Whether it’s a corporate conference, annual celebration, or staff party, Maha's Kitchen delivers event catering with flair. We manage end-to-end food service, providing fresh, flavorful meals that elevate every occasion.",
+            features: [
+              "<strong>Corporate Events & Conferences:</strong> Premium buffet or plated meals tailored to professional settings.",
+              "<strong>Festivals & Celebrations:</strong> Regional specialties and festive spreads for employee gatherings.",
+              "<strong>Short & Long-Term Contracts:</strong> Flexible agreements for one-time events or recurring catering needs.",
+              "<strong>Customized Menus & Themes:</strong> Cuisine planning aligned with event style and audience preferences.",
+              "<strong>On-Site Setup & Service:</strong> Complete arrangements including counters, uniformed staff, and cleanup.",
+              "<strong>End-to-End Coordination:</strong> We handle everything from food prep to execution and guest satisfaction.",
+            ],
+          },
+        };
+
+        const serviceContentContainer =
+          document.getElementById("service-content");
+        const tabs = document.querySelectorAll(".tab");
+
+        function updateServiceContent(serviceKey) {
+          const service = servicesData[serviceKey];
+          if (!service) return;
+
+          const featuresHtml = service.features
+            .map(
+              (feature) => `
+                    <li class="flex items-start">
+                        <span class="text-primary-accent font-bold mr-3 mt-1">✓</span>
+                        <span>${feature}</span>
+                    </li>
+                `
+            )
+            .join("");
+
+          serviceContentContainer.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <h3 class="text-2xl font-bold text-primary-dark mb-2">${
+                               service.title
+                             }</h3>
+                             <p class="font-semibold text-primary-accent mb-4">${
+                               service.subtitle
+                             }</p>
+                             <p class="text-gray-600 mb-6">${
+                               service.description
+                             }</p>
+                             <ul class="space-y-3 text-gray-600">${featuresHtml}</ul>
+                        </div>
+                        <div class="hidden md:block">
+                            <img src="https://placehold.co/600x400/F7F7F7/2A2A2A?text=${service.title.replace(
+                              " ",
+                              "+"
+                            )}" alt="${
+            service.title
+          }" class="rounded-lg shadow-md w-full h-auto">
+                        </div>
+                    </div>
+                `;
+        }
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const tabKey = tab.dataset.tab;
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            updateServiceContent(tabKey);
+          });
+        });
+
+        tabs[0].click();
+
+        const mobileMenuButton = document.getElementById("mobile-menu-button");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuButton.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        const navLinks = document.querySelectorAll(".nav-link, #mobile-menu a");
+        const sections = document.querySelectorAll("section");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.4,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (
+                  link.getAttribute("href").substring(1) === entry.target.id
+                ) {
+                  link.classList.add("active");
+                }
+              });
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach((section) => {
+          observer.observe(section);
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            if (mobileMenu.classList.contains("hidden") === false) {
+              mobileMenu.classList.add("hidden");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
